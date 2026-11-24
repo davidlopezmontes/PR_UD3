@@ -6,19 +6,29 @@ public class Practica02 {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-        int opcion;
+
         System.out.print("Lado: ");
         int altura = sc.nextInt();
-        sc.close();
 
         System.out.println("Menú");
         System.out.println("1.Cuadrado con relleno");
         System.out.println("2.Cuadrado sin relleno");
+        System.out.print("Opción: ");
+        int opcion = sc.nextInt();
+        sc.close();
         //metodoCuadradoRelleno(5);
         //metodoCuadradoSinRelleno(5);
 
-        //switch (opcion){
-            //case 1:
+        switch (opcion) {
+            case 1:
+                metodoCuadradoRelleno(altura);
+                break;
+            case 2:
+                metodoCuadradoSinRelleno(altura);
+                break;
+            default:
+                System.out.println("Introduce el número 1 o 2");
+        }
     }
 
 

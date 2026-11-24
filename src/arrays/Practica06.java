@@ -4,28 +4,28 @@ public class Practica06 {
     /* 1. static char[][] crearMatriz(int n): crea una matriz de n × n con una X en la diagonal
 principal y un guion en el resto. static void imprimirMatriz(char[][] m): la muestra.
 [Diagonal.java] */
-    static char[][] crearMatriz (int n){
+    static char[][] crearMatriz(int n) {
         char[][] matriz = new char[n][n];
-        for (int fila = 0; fila< matriz.length; fila++){
-            for (int columna = 0; columna < matriz[fila].length; columna++){
+        for (int fila = 0; fila < matriz.length; fila++) {
+            for (int columna = 0; columna < matriz[fila].length; columna++) {
                 matriz[fila][columna] = (fila == columna) ? 'X' : '-';
             }
         }
         return matriz;
     }
 
-    static void imprimirMatriz(char[][] m){
-        for(char[] fila : m){
-            for (char c : fila){
+    static void imprimirMatriz(char[][] m) {
+        for (char[] fila : m) {
+            for (char c : fila) {
                 System.out.print(c + " ");
-                System.out.println();
             }
+            System.out.println();
         }
+
     }
 
 
-
-static void main(String[] args) {
-    imprimirMatriz(crearMatriz(4));
+    static void main(String[] args) {
+        imprimirMatriz(crearMatriz(4));
     }
 }

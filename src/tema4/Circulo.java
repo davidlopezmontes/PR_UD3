@@ -2,6 +2,14 @@ package tema4;
 
 public class Circulo {
 
+    //Aprender binary search cae 10000% y "el resultado que devuelve si no encuenta nada"
+    //Recorrer matrices de otra manera, no primero filas y después columnas.
+    //no recursividad, no teoría
+    //mirar como recorrer primero por columnas y después filas.
+    //cuidado con random.nextInt(n, m + 1)
+    //1.ejercicio binary search
+    //2.ejercicio de recorrer columnas y despues filas.
+
     private double radio;
 
     public Circulo(){

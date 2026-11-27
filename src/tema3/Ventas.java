@@ -15,28 +15,28 @@ import java.util.Scanner;
 public class Ventas {
 
 
-    public static int[][] crearMatrizVentas(int tiendas, int meses){
+    public static int[][] crearMatrizVentas(int tiendas, int meses) {
         Random random = new Random();
-            int [][] matriz = new int[tiendas][meses];
-            for (int fila = 0; fila< matriz.length; fila++){
-                for (int columna = 0; columna < matriz[fila].length; columna++){
-                    matriz[fila][columna] = random.nextInt(100, 1001);
-                }
+        int[][] matriz = new int[tiendas][meses];
+        for (int fila = 0; fila < matriz.length; fila++) {
+            for (int columna = 0; columna < matriz[fila].length; columna++) {
+                matriz[fila][columna] = random.nextInt(100, 1001);
             }
-            return matriz;
         }
+        return matriz;
+    }
 
-    public static void imprimirMatriz(int[][] ventas){
-        for(int tienda = 0; tienda < ventas.length; ++tienda) {
+    public static void imprimirMatriz(int[][] ventas) {
+        for (int tienda = 0; tienda < ventas.length; ++tienda) {
             System.out.printf("tienda %3d:  ", tienda);
-            for(int mes : ventas[tienda]) {
+            for (int mes : ventas[tienda]) {
                 System.out.printf("ventas: %4d | ", mes);
             }
             System.out.println();
         }
     }
 
-    public static int[] totalPorTienda(int[][] ventas){
+    public static int[] totalPorTienda(int[][] ventas) {
         //int contadorTiendas = 0;
 
         int contadorTiendas = ventas.length;
@@ -48,22 +48,23 @@ public class Ventas {
         int[] totalVentas = new int[contadorTiendas];
         int totalColumna = 0;
 
-        for (int fila = 0; fila < ventas.length; fila++){
+        for (int fila = 0; fila < ventas.length; fila++) {
             totalColumna = 0;
-            for (int columna = 0; columna < ventas[fila].length; columna++){
+            for (int columna = 0; columna < ventas[fila].length; columna++) {
                 totalColumna = totalColumna + ventas[fila][columna];
             }
             totalVentas[fila] = totalColumna;
 
-        }return totalVentas;
+        }
+        return totalVentas;
     }
 
-    public static int tiendaConMasVentas(int[][] ventas){
+    public static int tiendaConMasVentas(int[][] ventas) {
         //System.out.println(Arrays.toString(totalPorTienda(ventas)));
         int mayorTotal = 0;
         int indice = 0;
         for (int i = 0; i < ventas.length; i++) {
-            if (totalPorTienda(ventas)[i]>mayorTotal) {
+            if (totalPorTienda(ventas)[i] > mayorTotal) {
                 indice = i;
                 //System.out.println(i);
                 //System.out.println(totalPorTienda(ventas)[i]);
@@ -73,24 +74,23 @@ public class Ventas {
         return indice;
     }
 
-    public static boolean existeTiendaConTotal(int[] totales, int buscado){
+    public static boolean existeTiendaConTotal(int[] totales, int buscado) {
         int[] copia = totales.clone();
         Arrays.sort(copia);
-        if (Arrays.binarySearch(copia,buscado)<0){
+        if (Arrays.binarySearch(copia, buscado) < 0) {
             return false;
-        }
-        else{
+        } else {
             return true;
         }
     }
 
     public static boolean mismasDimensiones(int[][] a, int[][] b) {
 
-        if (a.length != b.length){
+        if (a.length != b.length) {
             return false;
         }
         for (int i = 0; i < a.length; i++) {
-            if(a[i].length != b[i].length){
+            if (a[i].length != b[i].length) {
                 return false;
             }
         }
@@ -101,7 +101,7 @@ public class Ventas {
     static void main(String[] args) {
         int[][] matriz;
         int[] list;
-        matriz = crearMatrizVentas(5,6);
+        matriz = crearMatrizVentas(5, 6);
         System.out.println(Arrays.deepToString(matriz));
         imprimirMatriz(matriz);
         System.out.println("Total ventas por mes");
@@ -115,8 +115,8 @@ public class Ventas {
 
 
         System.out.println("Apartado 6 y 7:");
-        int[][] ventasAnio1 = crearMatrizVentas(4,6);
-        int[][] ventasAnio2 = crearMatrizVentas(4,6);
+        int[][] ventasAnio1 = crearMatrizVentas(4, 6);
+        int[][] ventasAnio2 = crearMatrizVentas(4, 6);
         System.out.println("¿Mismas dimensiones?");
         System.out.println(mismasDimensiones(ventasAnio1, ventasAnio2));
         System.out.println("Ventas año 1");
@@ -145,16 +145,20 @@ public class Ventas {
         System.out.println(existeTiendaConTotal(list2, totalBuscado));
 
         System.out.println("¿Se pueden comparar?");
-        System.out.println(mismasDimensiones(ventasAnio1,ventasAnio2));
+        System.out.println(mismasDimensiones(ventasAnio1, ventasAnio2));
 
-        if(mismasDimensiones(ventasAnio1, ventasAnio2)){
+        if (mismasDimensiones(ventasAnio1, ventasAnio2)) {
             int filas = ventasAnio1.length;
             int columnas = ventasAnio1[0].length;
+            //int[] totalesColumna = new int[numColumnas];
             int[][] diferencia = new int[filas][columnas];
             for (int i = 0; i < filas; i++) {
+                //int suma = 0;
                 for (int j = 0; j < columnas; j++) {
+                    //suma += matriz[i][j];
                     diferencia[i][j] = ventasAnio2[i][j] - ventasAnio1[i][j];
                 }
+                //totalesColumna[j] = suma;
             }
             imprimirMatriz(diferencia);
         }

@@ -1,4 +1,4 @@
-package tema4;
+package tema4.practica1;
 
 public class Circulo {
 
@@ -36,4 +36,7 @@ public class Circulo {
         return 2 * Math.PI * radio;
     }
 
+    public String toString(){
+        return "Círculo de radio: " + radio;
+    }
 }

@@ -76,6 +76,7 @@ public class Ventas {
 
     public static boolean existeTiendaConTotal(int[] totales, int buscado) {
         int[] copia = totales.clone();
+        //ordenar antes de binarySearch
         Arrays.sort(copia);
         if (Arrays.binarySearch(copia, buscado) < 0) {
             return false;
@@ -160,6 +161,7 @@ public class Ventas {
                 }
                 //totalesColumna[j] = suma;
             }
+            //return totalesColumna;
             imprimirMatriz(diferencia);
         }
     }

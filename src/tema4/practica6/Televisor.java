@@ -5,7 +5,7 @@ public class Televisor {
     private static final int VOLUMEN_INICIAL = 5;
     private static final int CANAL_INICIAL = 1;
     private static final int COLOR_INICIAL = 7;
-    private int volumen ;
+    private int volumen;
     private int canal;
     private int color;
 

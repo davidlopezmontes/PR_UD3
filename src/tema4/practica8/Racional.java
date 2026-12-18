@@ -53,9 +53,9 @@ public class Racional {
         return new Racional (numerador * otro.numerador, denominador * otro.denominador);
     }
 
-    public Racional dividir(Racional otro){
-        //return new Racional ();
-    }
+   /* public Racional dividir(Racional otro){
+        return new Racional (numerador * );
+    }*/
 
 
 

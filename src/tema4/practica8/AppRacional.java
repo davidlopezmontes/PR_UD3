@@ -17,7 +17,7 @@ public class AppRacional {
                 8. Salir
                 """;
 
-        int opcion = 0;
+        int opcion = sc.nextInt();
 
         do{
             switch (opcion){

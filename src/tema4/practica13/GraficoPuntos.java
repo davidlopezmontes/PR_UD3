@@ -3,15 +3,25 @@ package tema4.practica13;
 import java.util.ArrayList;
 
 
-//hay que hacer el 10 primero creo
 public class GraficoPuntos {
-    private ArrayList<Integer> punto = new ArrayList<>();
+    private ArrayList<Punto> puntos = new ArrayList<>();
 
     public GraficoPuntos(){
-        this.punto = new ArrayList<>();
+        this.puntos = new ArrayList<>();
     }
 
-    public void anadirPunto(punto p){
+    public void anadirPunto(Punto p){
+        if (p.getX() < 0 && p.getY() <0){
+            for (Punto pt : puntos){
+                if (pt.getX() == p.getX() && pt.getY() == p.getY()){
+
+                }
+            }
+
+        } else {
+            puntos.add(new Punto(1,1));
+        }
+
 
     }
 

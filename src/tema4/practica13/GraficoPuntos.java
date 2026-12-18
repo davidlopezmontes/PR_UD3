@@ -14,7 +14,7 @@ public class GraficoPuntos {
         if (p.getX() < 0 && p.getY() <0){
             for (Punto pt : puntos){
                 if (pt.getX() == p.getX() && pt.getY() == p.getY()){
-
+                    System.out.println("El punto no cumple las condiciones para añadirse");
                 }
             }
 
